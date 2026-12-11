@@ -429,6 +429,19 @@ body{display:flex;flex-direction:column;padding:18px 12px 32px}
   document.getElementById('lg-books-close').addEventListener('click',function(){ sheet.hidden=true; });
   sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.hidden=true; });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') sheet.hidden=true; });
+  // The kit builds some link hrefs from the domain root, which drops the app's own path
+  // when it is served from a subfolder. Keep every in-site link inside that folder.
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin !== location.origin) return;
+    var base = new URL('.', location.href).pathname;
+    if (u.pathname.indexOf(base) === 0) return;
+    e.preventDefault();
+    var rest = u.pathname.replace(/^\/+/, '');
+    location.href = location.origin + base + rest + u.search + u.hash;
+  }, true);
 })();
 </script>
 </body></html>
