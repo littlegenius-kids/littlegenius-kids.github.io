@@ -1,4 +1,22 @@
-<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>العب واتعلم — الحروف والأرقام</title><style>html,body{background:#fdfcfb;margin:0}body{display:flex;justify-content:center;padding:18px 12px 32px}#root{width:100%;max-width:520px}</style></head><body><div id="root"></div><script>const configuration={"documents":["assets/2L3TNOC4.woff2","assets/6EN6IP4O.woff2","assets/6HBTCF3E.woff2","assets/7UAGB34N.woff2","assets/DCUCO6EG.woff2","assets/E34RMFMI.woff2","assets/EDUFJISK.woff2","assets/ESVYJHOG.woff2","assets/GWBPHQBQ.woff2","assets/KZYIEKM3.woff2","assets/PQNVRRKH.otf","assets/RK4X2PXO.woff2","assets/WM77GZQE.ttf","assets/XEUKTEMQ.woff2","assets/ZITNQAWX.woff2"],"hasStyles":true,"host":"","lease":"","origin":"","styleAssets":["assets/2L3TNOC4.woff2","assets/GWBPHQBQ.woff2","assets/6HBTCF3E.woff2","assets/7UAGB34N.woff2","assets/ZITNQAWX.woff2","assets/RK4X2PXO.woff2","assets/E34RMFMI.woff2","assets/DCUCO6EG.woff2","assets/WM77GZQE.ttf","assets/EDUFJISK.woff2","assets/ESVYJHOG.woff2","assets/PQNVRRKH.otf","assets/KZYIEKM3.woff2","assets/XEUKTEMQ.woff2","assets/6EN6IP4O.woff2"]};configuration.host=new URL('.',location.href).href.replace(/\/$/,'');configuration.origin=location.origin;;
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>العب واتعلم — الحروف والأرقام</title><style>
+html,body{background:#fdfcfb;margin:0}
+body{display:flex;flex-direction:column;padding:18px 12px 32px}
+#root{width:100%;max-width:520px;margin:0 auto}
+.lg-books{width:100%;max-width:520px;margin:4px auto 0;text-align:center;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+.lg-books-link{appearance:none;border:0;background:none;color:#8a7f78;font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.lg-books-link:hover{color:#5c514c}
+.lg-books-sheet{position:fixed;inset:0;background:rgba(58,46,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+.lg-books-sheet[hidden]{display:none}
+.lg-books-panel{background:#fdfcfb;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 20px 28px;box-sizing:border-box;max-height:88vh;overflow:auto}
+.lg-books-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lg-books-head h2{margin:0;font-size:22px;color:#3a2e2a}
+.lg-books-close{appearance:none;border:1px solid #e6ddd6;background:#fff;color:#3a2e2a;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.lg-books-note{margin:6px 0 16px;color:#8a7f78;font-size:14px}
+.lg-books-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lg-books-list a{display:block;text-decoration:none;background:#fff7ee;border:1px solid #f0e2d4;border-radius:16px;padding:14px 16px;color:#3a2e2a}
+.lg-book-title{display:block;font-size:17px;font-weight:600}
+.lg-book-meta{display:block;margin-top:3px;font-size:13px;color:#8a7f78}
+</style></head><body><div id="root"></div><script>const configuration={"documents":["assets/2L3TNOC4.woff2","assets/6EN6IP4O.woff2","assets/6HBTCF3E.woff2","assets/7UAGB34N.woff2","assets/DCUCO6EG.woff2","assets/E34RMFMI.woff2","assets/EDUFJISK.woff2","assets/ESVYJHOG.woff2","assets/GWBPHQBQ.woff2","assets/KZYIEKM3.woff2","assets/PQNVRRKH.otf","assets/RK4X2PXO.woff2","assets/WM77GZQE.ttf","assets/XEUKTEMQ.woff2","assets/ZITNQAWX.woff2"],"hasStyles":true,"host":"","lease":"","origin":"","styleAssets":["assets/2L3TNOC4.woff2","assets/GWBPHQBQ.woff2","assets/6HBTCF3E.woff2","assets/7UAGB34N.woff2","assets/ZITNQAWX.woff2","assets/RK4X2PXO.woff2","assets/E34RMFMI.woff2","assets/DCUCO6EG.woff2","assets/WM77GZQE.ttf","assets/EDUFJISK.woff2","assets/ESVYJHOG.woff2","assets/PQNVRRKH.otf","assets/KZYIEKM3.woff2","assets/XEUKTEMQ.woff2","assets/6EN6IP4O.woff2"]};configuration.host=new URL('.',location.href).href.replace(/\/$/,'');configuration.origin=location.origin;;
 (() => {
  let lease = configuration.lease;
  const started = performance.now();
@@ -280,7 +298,7 @@
  const rejectionMessage = reason => { try { return 'Unhandled rejection: ' + (reason instanceof Error ? reason.message : String(reason)); } catch { return 'Unhandled rejection'; } };
  window.addEventListener('error', event => { if (++errorCount <= 20) { const message = String(event.message).slice(0,1024); send('diagnostic', message); metric('error', message); } });
  window.addEventListener('unhandledrejection', event => { if (++errorCount <= 20) { send('diagnostic','Unhandled application promise rejection'); metric('error', rejectionMessage(event.reason)); } });
- window.instinctFile = Object.freeze({initialRoute: decodeURIComponent(location.hash.slice(1) || '/'), route: path => {if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) send('route',path);}, asset: assetURL, request, live});
+ window.instinctFile = Object.freeze({initialRoute: decodeURIComponent(location.hash.slice(1) || '/'), route: path => {if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) {window.__lgRoute=path; send('route',path);}}, asset: assetURL, request, live});
  const loadStyles = async () => {
    if (!configuration.hasStyles) return;
    const requested = window.fetch('main.css');
@@ -383,4 +401,34 @@
  void loadStyles().then(loadScript).catch(() => send('load-failed', null));
  send('handshake', null);
  if (!nativeHost) send('modal-viewport', null);
-})();</script></body></html>
+})();</script>
+<div class="lg-books" id="lg-books-bar" hidden>
+  <button type="button" class="lg-books-link" id="lg-books-open">الكتب</button>
+</div>
+<div class="lg-books-sheet" id="lg-books-sheet" hidden>
+  <div class="lg-books-panel" role="dialog" aria-modal="true" aria-label="كتب ليتل جينيوس">
+    <div class="lg-books-head">
+      <h2>كتب ليتل جينيوس</h2>
+      <button type="button" class="lg-books-close" id="lg-books-close" aria-label="إغلاق">×</button>
+    </div>
+    <p class="lg-books-note">كتب تدريب على الحروف والأرقام، زي اللي في الفيديوهات.</p>
+    <ul class="lg-books-list">
+      <li><a href="https://www.amazon.com/dp/B0HRPP5XH1" target="_blank" rel="noopener noreferrer"><span class="lg-book-title">My First ABC</span><span class="lg-book-meta">حروف إنجليزي وتلوين · من ٣ لـ ٦ سنين</span></a></li>
+      <li><a href="https://www.amazon.com/dp/B0HRSB8Y1Q" target="_blank" rel="noopener noreferrer"><span class="lg-book-title">My First 123</span><span class="lg-book-meta">أرقام وعدّ · من ٣ لـ ٦ سنين</span></a></li>
+      <li><a href="https://www.amazon.com/dp/B0HS44MXG4" target="_blank" rel="noopener noreferrer"><span class="lg-book-title">My First Shapes &amp; Lines</span><span class="lg-book-meta">خطوط وأشكال وتلوين · من ٢ لـ ٤ سنين</span></a></li>
+    </ul>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('lg-books-bar');
+  var sheet=document.getElementById('lg-books-sheet');
+  function sync(){ var r=window.__lgRoute||'/'; bar.hidden = !(r==='/'||r===''); }
+  sync(); setInterval(sync,250);
+  document.getElementById('lg-books-open').addEventListener('click',function(){ sheet.hidden=false; });
+  document.getElementById('lg-books-close').addEventListener('click',function(){ sheet.hidden=true; });
+  sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.hidden=true; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') sheet.hidden=true; });
+})();
+</script>
+</body></html>
